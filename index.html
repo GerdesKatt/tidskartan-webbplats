@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trettioen steg – De oskrivna, del 1 | Historiskt äventyr för 11–13 år</title>
-<meta name="description" content="De oskrivna är en serie historiska tidsreseäventyr för 11–13 år av Nils Gerdes. Del 1, Trettioen steg, utspelar sig i Paris år 1241.">
+<title>Trettioen steg – De oskrivna, del 1 | Historiskt äventyr från 11 år</title>
+<meta name="description" content="De oskrivna är en serie historiska tidsreseäventyr från 11 år av Nils Gerdes. Del 1, Trettioen steg, utspelar sig i Paris år 1241.">
 <link rel="canonical" href="https://deoskrivna.se/">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://deoskrivna.se/">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:title" content="De oskrivna · Trettioen steg">
-<meta property="og:description" content="Ett ras vid Notre-Dame. En pojke får skulden.">
-<meta property="og:image" content="https://deoskrivna.se/img/paris-panorama.jpg">
+<meta property="og:description" content="Kartan lyser bara en kort stund. Sedan slocknar vägen hem. Ett tidsreseäventyr från 11 år.">
+<meta property="og:image" content="https://deoskrivna.se/img/og-omslag.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,7 +22,7 @@
   "bookFormat": "https://schema.org/Paperback",
   "author": {"@type": "Person", "name": "Nils Gerdes"},
   "publisher": {"@type": "Organization", "name": "Gerdes & Katt"},
-  "typicalAgeRange": "11-13",
+  "typicalAgeRange": "11-",
   "genre": ["Historiskt äventyr", "Tidsresor"],
   "image": "https://deoskrivna.se/img/trettioen-steg-framsida.jpg",
   "url": "https://deoskrivna.se/",
@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/URWBookman-Demi.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: designspåret Blindfält. Bokpapper och trycksvärta, ett halmgult fält som skär bort en bit av bilden, en kulör per del. */
+/* Layout efter nya omslaget (prov 5, dec 2026): bokpapper och trycksvärta, mörk hjälte med omslaget, kartblått med glöd som Bok 1:s färg. */
 @font-face{font-family:"Bookman Demi";src:url(fonts/URWBookman-Demi.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Gothic";src:url(fonts/URWGothic-Book.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Gothic";src:url(fonts/URWGothic-Demi.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -47,7 +47,10 @@
   --sten:#7C6652;
   --gra:#5d6466;
   --linje:#DDD5C4;
-  --gul:#F2DB72;
+  --kartbla:#78BAFF;
+  --kartbla-mork:#1F5FA8;
+  --natt:#0F1416;
+  --glod:0 0 18px rgba(120,186,255,.55),0 0 2px rgba(120,186,255,.8);
   --titel:"Bookman Demi","Bookman Old Style",Georgia,serif;
   --sans:"Gothic","Century Gothic","Avenir Next",system-ui,sans-serif;
   color-scheme:light;
@@ -64,33 +67,38 @@ h1,h2,h3{font-family:var(--titel);font-weight:700;text-wrap:balance;margin:0;lin
 .etikett,.meta,.mellan,.nr,.vem,.forf-namn,.ort-etikett{font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 
 /* Sidhuvud */
-.topp{position:sticky;top:0;z-index:5;background:var(--papper);border-bottom:1px solid var(--linje)}
+.topp{position:sticky;top:0;z-index:5;background:var(--natt);border-bottom:1px solid #2a3437;color:var(--papper)}
 .topp .inre{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
 .topp .ordbild{height:28px;width:auto}
 .topp nav{display:flex;gap:28px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
-.topp nav a{text-decoration:none}
+.topp nav a{text-decoration:none;color:#C9CED0}
+.topp nav a:hover{color:var(--papper)}
 .topp nav a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* Hjälte med blindfält */
-.hjalte{padding:0}
-.hjalte-bild{position:relative;min-height:560px;display:flex;align-items:center}
-.hjalte-bild>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.blindfalt{position:relative;background:var(--gul);padding:40px clamp(20px,4vw,56px) 48px;max-width:min(560px,92%);margin-left:0}
-.blindfalt::after{content:"";position:absolute;right:-96px;bottom:0;width:96px;height:44%;background:var(--gul)}
-.blindfalt .meta{margin:0 0 18px}
-.blindfalt .meta span{margin:0 .9em}
-.blindfalt h1{font-size:clamp(3.2rem,7.4vw,6rem)}
-.tagg{font-size:1.15rem;margin:20px 0 28px;line-height:1.4}
+/* Hjälte: omslaget i mörkret, titeln i kartblått */
+.hjalte{padding:64px 0 0;background:radial-gradient(ellipse at 70% 40%,#1d2a33 0%,var(--natt) 65%);color:var(--papper)}
+.hjalte-grid{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.hjalte .meta{margin:0 0 18px;color:#A9B0B2}
+.hjalte .meta span{margin:0 .7em}
+.hjalte h1{font-size:clamp(3rem,6.6vw,5.4rem);text-transform:uppercase;color:var(--kartbla);text-shadow:var(--glod);line-height:1}
+.tagg{font-family:var(--titel);font-size:clamp(1.25rem,2.2vw,1.6rem);margin:26px 0 12px;line-height:1.3}
+.under{color:#A9B0B2;margin:0 0 30px}
+.omslag{margin:0;justify-self:center;width:min(100%,400px)}
+.omslag img{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 30px 60px -20px #000,0 0 0 1px #ffffff12;transform:rotate(1.2deg)}
 .knappar{display:flex;flex-wrap:wrap;gap:12px}
 .knapp{display:inline-block;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;padding:14px 26px;border:2px solid var(--svarta)}
-.knapp.full{background:var(--svarta);color:var(--gul)}
+.knapp.full{background:var(--svarta);color:var(--papper)}
 .knapp.full:hover{background:#2a3437}
 .knapp.tom{color:var(--svarta)}
 .knapp.tom:hover{background:#fff6}
-.nasta-rad{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-block:28px 32px;border-bottom:1px solid var(--linje)}
-.nasta-etikett{display:block;color:var(--gra);font-size:.95rem;margin-bottom:2px}
+.hjalte .knapp.full{background:var(--kartbla);border-color:var(--kartbla);color:var(--svarta)}
+.hjalte .knapp.full:hover{background:#9ccbff}
+.hjalte .knapp.tom{border-color:var(--papper);color:var(--papper)}
+.hjalte .knapp.tom:hover{background:#ffffff14}
+.nasta-rad{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-block:28px 32px;border-top:1px solid #2a3437;margin-top:64px}
+.nasta-etikett{display:block;color:#A9B0B2;font-size:.95rem;margin-bottom:2px}
 .nasta-titel{font-family:var(--titel);font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem)}
-.nasta-status{color:var(--gra);font-weight:600}
+.nasta-status{color:#A9B0B2;font-weight:600}
 
 /* Avsnitt */
 section{padding-block:84px}
@@ -99,8 +107,8 @@ section{padding-block:84px}
 .mitt{text-align:center}
 .text{max-width:62ch}
 .text p{margin:0 0 1em}
-.krok{font-family:var(--titel);font-weight:700;font-size:1.5rem;line-height:1.3;margin:0 0 1.2em!important}
-.citat{font-weight:600;border-left:6px solid var(--gul);padding-left:18px}
+.krok{font-family:var(--titel);font-weight:700;font-size:1.5rem;line-height:1.3;margin:0 0 1.2em!important;color:var(--kartbla-mork)}
+.citat{font-weight:600;border-left:6px solid var(--kartbla);padding-left:18px;color:var(--kartbla-mork)}
 .fraga{font-family:var(--titel);font-size:1.35rem;line-height:1.4;margin:1.3em 0!important}
 .liten{color:var(--gra);font-size:.95rem}
 .boken-grid{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:start}
@@ -119,8 +127,8 @@ section{padding-block:84px}
 .fortsatt p:first-child{text-indent:3.5mm}
 .prosa .brytning{text-indent:0;text-align:center;color:var(--sten);margin:1.2em 0}
 .prosa .brytning + p{text-indent:0}
-.prosa .kartskrift{text-indent:0;text-align:center;letter-spacing:.14em;color:#2a7f8c;margin:1em 0}
-.mer summary{list-style:none;cursor:pointer;margin-top:28px;display:inline-block;font-weight:600;padding:12px 22px;background:var(--svarta);color:var(--gul)}
+.prosa .kartskrift{text-indent:0;text-align:center;letter-spacing:.14em;color:var(--kartbla-mork);margin:1em 0}
+.mer summary{list-style:none;cursor:pointer;margin-top:28px;display:inline-block;font-weight:600;padding:12px 22px;background:var(--svarta);color:var(--papper)}
 .mer summary::-webkit-details-marker{display:none}
 .mer[open] summary{display:none}
 .slut{margin-top:36px;padding-top:24px;border-top:1px solid var(--linje);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
@@ -128,7 +136,7 @@ section{padding-block:84px}
 
 /* Album */
 .underrubrik{margin:-18px 0 32px;color:var(--gra)}
-.lucka summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:28px;background:var(--gul)}
+.lucka summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:28px;background:var(--kartbla)}
 .lucka summary::-webkit-details-marker{display:none}
 .lucka summary:hover{filter:brightness(1.03)}
 .lucka[open] summary{display:none}
@@ -145,7 +153,7 @@ section{padding-block:84px}
 .ram img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .batteri{position:absolute;top:10px;right:10px;font-weight:600;font-size:.72rem;color:#fff;background:#171e20cc;padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
 .batteri::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#EBAAA7;margin-right:6px}
-.batteri.halv::before{background:var(--gul)}
+.batteri.halv::before{background:var(--kartbla)}
 .foto figcaption{font-size:.98rem;line-height:1.5}
 .foto .vem{display:block;color:var(--sten);margin-bottom:4px}
 .foto .besk{display:block;color:var(--gra);font-size:.9rem;margin-bottom:4px}
@@ -182,9 +190,13 @@ section{padding-block:84px}
 .fakta-rubrik{font-family:var(--titel);font-size:1.1rem;margin:36px 0 12px}
 .fakta li span:last-child{text-align:right}
 .isbn{font-variant-numeric:tabular-nums;color:var(--gra);font-size:.9rem;margin-top:20px}
+.omslagen{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;max-width:420px}
+.omslagen figure{margin:0}
+.omslagen img{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 14px 30px -18px #000}
+.omslagen figcaption{font-size:.8rem;color:var(--gra);margin-top:6px}
 
 /* Fot */
-footer{background:var(--svarta);color:var(--papper);padding-block:56px}
+footer{background:var(--natt);color:var(--papper);padding-block:56px}
 footer .inre{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 footer .ordbild{height:30px;width:auto;margin-bottom:22px}
 footer .forlag{height:84px;width:auto}
@@ -192,10 +204,9 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
 
 @media (max-width:860px){
   .topp nav{display:none}
-  .hjalte-bild{display:block;min-height:0}
-  .hjalte-bild>img{position:static;height:auto;aspect-ratio:4/3;object-position:62% 40%}
-  .blindfalt{margin-top:-90px;max-width:none;margin-right:28%;padding:24px 20px 28px}
-  .blindfalt::after{display:none}
+  .hjalte{padding-top:40px}
+  .hjalte-grid{grid-template-columns:1fr;gap:36px}
+  .omslag{order:-1;width:min(72%,320px)}
   .album{grid-template-columns:1fr}
   .spalter,.köp,.boken-grid{grid-template-columns:1fr;gap:40px}
   .del{grid-template-columns:70px 1fr;row-gap:2px}
@@ -208,7 +219,7 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
 
 <header class="topp">
   <div class="inre">
-    <a href="#"><img class="ordbild" src="img/ordmarke-svart.svg" alt="De oskrivna" width="1000" height="175"></a>
+    <a href="#"><img class="ordbild" src="img/ordmarke-vit.svg" alt="De oskrivna" width="1000" height="175"></a>
     <nav aria-label="Sidans delar">
       <a href="#serien">Böckerna</a>
       <a href="#utdrag">Läs ett utdrag</a>
@@ -221,17 +232,20 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
 
 <main>
   <section class="hjalte">
-    <div class="hjalte-bild">
-      <img src="img/paris-panorama.jpg" alt="Alva, Sofia och Elias hukar i en stentrappa vid bygget av Notre-Dame år 1241. Katten Leo smyger nedför stegen." width="1672" height="941">
-      <div class="blindfalt">
-        <p class="meta">Paris 1241 <span aria-hidden="true">/</span> Del 1</p>
+    <div class="inre hjalte-grid">
+      <div>
+        <p class="meta">Del 1<span aria-hidden="true">·</span>Paris<span aria-hidden="true">·</span>1241</p>
         <h1>Trettioen<br>steg</h1>
-        <p class="tagg">Ett ras vid Notre-Dame.<br>En pojke får skulden.</p>
+        <p class="tagg">Kartan lyser bara en kort stund.<br>Sedan slocknar vägen hem.</p>
+        <p class="under">Ett tidsreseäventyr från 11 år · Nils Gerdes</p>
         <div class="knappar">
           <a class="knapp full" href="#utdrag">Läs ett utdrag</a>
           <a class="knapp tom" href="#kop">Köp boken</a>
         </div>
       </div>
+      <figure class="omslag">
+        <img src="img/trettioen-steg-framsida.jpg" alt="Omslaget till Trettioen steg. Alva, Elias och Sofia går nerför en stentrappa i mörkret. Elias lyser med telefonen, bakom dem syns potatiskällaren i varmt ljus och nere till vänster lyser katten Leos gröna ögon. Titeln TRETTIOEN STEG står i kartblått." width="900" height="1350">
+      </figure>
     </div>
     <div class="inre nasta-rad">
       <div>
@@ -248,13 +262,13 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
       <div class="boken-grid">
       <div class="text">
         <p class="krok">Kartan lyser bara en kort stund.<br>Sedan slocknar vägen hem.</p>
-        <p>Under farmors hus finns en trappa som ingen har berättat om. Längst ner ligger en gammal karta av skinn. Den tar Alva, Elias och Sofia till Paris år 1241. Där väntar dimma, sten och ett katedralbygge. En mur har just rasat.</p>
-        <p>En man ligger död under stenarna. En pojke får skulden.</p>
+        <p>Under farmors hus finns en trappa som ingen har berättat om. Längst ner ligger en gammal karta av skinn. När den lyser kan den ta dig bort i tiden. Eller hem igen.</p>
+        <p>Den tar Alva, Elias och Sofia till Paris år 1241. Där väntar dimma, sten och ett katedralbygge. En mur har just rasat. En man ligger död under stenarna. En pojke får skulden.</p>
         <p>Alva vet hur det är att få skulden för något man inte gjort. Hon tänker inte lämna honom med den.</p>
-        <p>Men varje gång kartan öppnar sig måste de välja. Gå hem. Eller stanna lite till.</p>
+        <p>Men varje gång kartan lyser måste de välja.<br>Gå hem. Eller stanna lite till.</p>
         <p class="citat">Någon har valt fel förut.<br>Och i dimman vid kajen står en man som vet vad de bär.</p>
       </div>
-      <figure class="boken-bild"><img src="img/trettioen-steg-framsida.jpg" alt="Omslaget till Trettioen steg: Sofia sitter i en stentrappa vid Notre-Dame och håller en sten med ett inristat märke. Alva och Elias sitter bakom henne och katten Leo sitter på trappsteget." width="700" height="1050" loading="lazy"><figcaption>Omslaget</figcaption></figure>
+      <figure class="boken-bild"><img src="img/notredame-skymning.jpg" alt="Alva, Elias och Sofia i kappor går genom en våt gränd mot Notre-Dame i skymning. Byggställningar och facklor lyser på katedralen och katten Leo går bredvid dem." width="720" height="960" loading="lazy"><figcaption>Notre-Dame i skymning.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -421,7 +435,7 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
         <p class="liten">Varje bok utspelar sig i en ny stad och en ny tid. Serien är planerad till fem böcker.</p>
       </div>
       <ol class="delar">
-        <li class="del" style="--bok:#F2DB72"><span class="nr">Del 1</span><span class="titel">Trettioen steg</span><span class="ort">Paris 1241</span><span class="status">Snart</span></li>
+        <li class="del" style="--bok:#78BAFF"><span class="nr">Del 1</span><span class="titel">Trettioen steg</span><span class="ort">Paris 1241</span><span class="status">Snart</span></li>
         <li class="del" style="--bok:#EBAAA7"><span class="nr">Del 2</span><span class="titel">Den som blir kvar</span><span class="ort">Lissabon 1502</span><span class="status">Kommande</span></li>
         <li class="del tom" style="--bok:#A1D8B9"><span class="nr">Del 3</span><span class="titel">–</span><span class="ort"></span><span class="status">Kommande</span></li>
         <li class="del tom" style="--bok:#A1CBE0"><span class="nr">Del 4</span><span class="titel">–</span><span class="ort"></span><span class="status">Kommande</span></li>
@@ -484,8 +498,8 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
                 "type": "button",
                 "isbn": "9789153526438",
                 "theme": {
-                  "backgroundColor": "#0c1322",
-                  "buyButton": { "backgroundColor": "#d0ab62", "textColor": "#0c1322" }
+                  "backgroundColor": "#171E20",
+                  "buyButton": { "backgroundColor": "#78BAFF", "textColor": "#171E20" }
                 }
               }
             </script>
@@ -500,13 +514,17 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
           </ul>
           <h3 class="fakta-rubrik">Fakta om boken</h3>
           <ul class="butiker fakta">
-            <li><span>Ålder</span><span>11–13 år</span></li>
+            <li><span>Ålder</span><span>Från 11 år</span></li>
             <li><span>Serie</span><span>De oskrivna, del 1</span></li>
             <li><span>Format</span><span>Häftad</span></li>
             <li><span>Förlag</span><span>Gerdes &amp; Katt</span></li>
             <li><span>Leverans</span><span>Trycks vid beställning, skickas med post</span></li>
           </ul>
           <p class="isbn">ISBN 978-91-535-2643-8</p>
+          <div class="omslagen">
+            <figure><img src="img/trettioen-steg-framsida.jpg" alt="Framsidan." width="900" height="1350" loading="lazy"><figcaption>Framsida</figcaption></figure>
+            <figure><img src="img/trettioen-steg-baksida.jpg" alt="Baksidan med Notre-Dame i skymning, kroken Kartan lyser bara en kort stund. Sedan slocknar vägen hem. och baksidestexten." width="900" height="1350" loading="lazy"><figcaption>Baksida</figcaption></figure>
+          </div>
         </div>
       </div>
     </div>
@@ -517,7 +535,7 @@ footer p{margin:0;font-size:.9rem;color:#c4c8c6;max-width:44ch}
   <div class="inre">
     <div>
       <img class="ordbild" src="img/ordmarke-vit.svg" alt="De oskrivna" width="1000" height="175">
-      <p>De oskrivna är en serie historiska tidsreseäventyr för 11–13 år. Del 1, Trettioen steg, utspelar sig i Paris år 1241.</p>
+      <p>De oskrivna är en serie historiska tidsreseäventyr från 11 år. Del 1, Trettioen steg, utspelar sig i Paris år 1241.</p>
     </div>
     <img class="forlag" src="img/gerdes-katt.svg" alt="Gerdes &amp; Katt, Stockholm">
   </div>
